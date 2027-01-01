@@ -122,6 +122,8 @@ por sistema ni repitas la misma revisión sobre el mismo diff.
 - **Supabase**: cliente vía `@supabase/ssr` (patrón hooks + locals de SvelteKit).
   Toda tabla con RLS activado y políticas explícitas. Los roles se definen en
   `docs/specs/SPEC-001-auth-usuarios.md`.
+- **SvelteKit 3**: los imports de `app/src/lib` van con `#lib/…` (antes `$lib`), y las variables
+  de entorno se declaran en `app/src/env.ts`: la que no esté ahí no existe para el código.
 - **Iconos**: `@lucide/svelte`.
 
 ## Estado del proyecto Supabase
