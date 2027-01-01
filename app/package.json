@@ -34,8 +34,8 @@
 		"vitest": "^5.1.2"
 	},
 	"dependencies": {
-		"@fontsource-variable/bricolage-grotesque": "^5.3.2",
-		"@fontsource-variable/figtree": "^5.3.1",
+		"@fontsource-variable/bricolage-grotesque": "^6.0.3",
+		"@fontsource-variable/figtree": "^6.0.1",
 		"@orama/orama": "^3.1.18",
 		"@supabase/ssr": "^0.12.7",
 		"@supabase/supabase-js": "^2.121.0",
