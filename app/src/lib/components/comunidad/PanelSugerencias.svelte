@@ -1,6 +1,6 @@
 <script lang="ts">
-	import * as Dialog from '$lib/components/ui/dialog';
-	import { comunidad } from '$lib/comunidad/estado.svelte';
+	import * as Dialog from '#lib/components/ui/dialog/index.ts';
+	import { comunidad } from '#lib/comunidad/estado.svelte.ts';
 	import FormularioSugerencia from './FormularioSugerencia.svelte';
 
 	/**

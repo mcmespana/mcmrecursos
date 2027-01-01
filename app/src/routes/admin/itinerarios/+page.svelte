@@ -1,13 +1,13 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import { goto, invalidateAll } from '$app/navigation';
+	import { goto, refreshAll } from '$app/navigation';
 	import { toast } from 'svelte-sonner';
-	import { Button } from '$lib/components/ui/button';
-	import { Input } from '$lib/components/ui/input';
-	import { Badge } from '$lib/components/ui/badge';
-	import { crearOcupado } from '$lib/acciones.svelte';
-	import { accionRetardada } from '$lib/deshacer';
-	import { lanzarAccion } from '$lib/acciones.svelte';
+	import { Button } from '#lib/components/ui/button/index.ts';
+	import { Input } from '#lib/components/ui/input/index.ts';
+	import { Badge } from '#lib/components/ui/badge/index.ts';
+	import { crearOcupado } from '#lib/acciones.svelte.ts';
+	import { accionRetardada } from '#lib/deshacer.ts';
+	import { lanzarAccion } from '#lib/acciones.svelte.ts';
 	import { slide } from 'svelte/transition';
 	import { ArrowRight, ListOrdered, Plus, Route, Trash2, X } from '@lucide/svelte';
 
@@ -64,7 +64,7 @@
 				: undefined,
 			ejecutar: () => lanzarAccion('?/borrar', { id: i.id }),
 			ondeshacer: () => borrados.delete(i.id),
-			onhecho: () => invalidateAll()
+			onhecho: () => refreshAll()
 		});
 	}
 </script>

@@ -1,10 +1,10 @@
 <script lang="ts">
-	import { invalidateAll } from '$app/navigation';
-	import { Button } from '$lib/components/ui/button';
-	import { Input } from '$lib/components/ui/input';
-	import * as Dialog from '$lib/components/ui/dialog';
+	import { refreshAll } from '$app/navigation';
+	import { Button } from '#lib/components/ui/button/index.ts';
+	import { Input } from '#lib/components/ui/input/index.ts';
+	import * as Dialog from '#lib/components/ui/dialog/index.ts';
 	import { toast } from 'svelte-sonner';
-	import { socialLocal } from '$lib/social/local.svelte';
+	import { socialLocal } from '#lib/social/local.svelte.ts';
 	import { ExternalLink, Inbox, RefreshCw } from '@lucide/svelte';
 
 	let { data } = $props();
@@ -56,7 +56,7 @@
 		}
 		corrigiendo = null;
 		toast.success('Reenviado para revisión');
-		invalidateAll();
+		refreshAll();
 	}
 
 	const fecha = (iso: string) =>

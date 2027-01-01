@@ -1,6 +1,6 @@
 import { fail } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
-import { exigirAdmin, exigirAdminEnPagina } from '$lib/server/permisos';
+import { exigirAdmin, exigirAdminEnPagina } from '#lib/server/permisos.ts';
 
 const ROLES = ['consulta', 'edicion_local', 'editor', 'administrador', 'consulta_externa'];
 

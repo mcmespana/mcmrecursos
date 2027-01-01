@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { RecursoCatalogo } from '$lib/catalogo/tipos';
+	import type { RecursoCatalogo } from '#lib/catalogo/tipos.ts';
 	import {
 		FAMILIA_BADGE,
 		FAMILIA_FONDO,
@@ -9,11 +9,11 @@
 		limpiarNombre,
 		miniatura,
 		resumirEdades
-	} from '$lib/catalogo/tipos';
-	import { FORMATOS, formatoEfectivo, urlFavicon } from '$lib/catalogo/formatos';
-	import IconoFormato from '$lib/components/IconoFormato.svelte';
-	import { Badge } from '$lib/components/ui/badge';
-	import Estrellas from '$lib/components/Estrellas.svelte';
+	} from '#lib/catalogo/tipos.ts';
+	import { FORMATOS, formatoEfectivo, urlFavicon } from '#lib/catalogo/formatos.ts';
+	import IconoFormato from '#lib/components/IconoFormato.svelte';
+	import { Badge } from '#lib/components/ui/badge/index.ts';
+	import Estrellas from '#lib/components/Estrellas.svelte';
 	import { FlaskConical, FolderSymlink, Heart, Lock, PackageOpen } from '@lucide/svelte';
 
 	let {

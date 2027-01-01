@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { FORMATOS, formatoEfectivo, type ClaveFormato } from '$lib/catalogo/formatos';
-	import { cn } from '$lib/utils';
+	import { FORMATOS, formatoEfectivo, type ClaveFormato } from '#lib/catalogo/formatos.ts';
+	import { cn } from '#lib/utils.ts';
 
 	let {
 		enlace = null,

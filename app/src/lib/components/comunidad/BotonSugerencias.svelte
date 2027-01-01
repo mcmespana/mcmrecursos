@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { comunidad } from '$lib/comunidad/estado.svelte';
+	import { comunidad } from '#lib/comunidad/estado.svelte.ts';
 	import { MessageCirclePlus } from '@lucide/svelte';
 
 	/**

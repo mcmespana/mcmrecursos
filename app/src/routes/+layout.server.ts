@@ -1,5 +1,5 @@
 import type { LayoutServerLoad } from './$types';
-import { embeddingsDisponibles } from '$lib/server/embeddings';
+import { embeddingsDisponibles } from '#lib/server/embeddings.ts';
 
 export const load: LayoutServerLoad = async ({ locals: { session, supabase }, cookies }) => {
 	/**

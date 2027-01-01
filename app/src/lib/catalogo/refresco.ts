@@ -1,4 +1,4 @@
-import { invalidateAll } from '$app/navigation';
+import { refreshAll } from '$app/navigation';
 
 let temporizador: ReturnType<typeof setTimeout> | null = null;
 
@@ -15,6 +15,6 @@ export function refrescarCatalogo(retardo = 1500) {
 	if (temporizador) clearTimeout(temporizador);
 	temporizador = setTimeout(() => {
 		temporizador = null;
-		invalidateAll();
+		refreshAll();
 	}, retardo);
 }

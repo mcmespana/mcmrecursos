@@ -1,10 +1,10 @@
 <script lang="ts">
-	import { invalidateAll } from '$app/navigation';
+	import { refreshAll } from '$app/navigation';
 	import { toast } from 'svelte-sonner';
-	import { crearOcupado, lanzarAccion } from '$lib/acciones.svelte';
+	import { crearOcupado, lanzarAccion } from '#lib/acciones.svelte.ts';
 	import { ArrowRight, Bell } from '@lucide/svelte';
-	import { buzon } from '$lib/avisos/estado.svelte';
-	import RejillaSenales, { SENAL_META } from '$lib/components/admin/RejillaSenales.svelte';
+	import { buzon } from '#lib/avisos/estado.svelte.ts';
+	import RejillaSenales, { SENAL_META } from '#lib/components/admin/RejillaSenales.svelte';
 
 	let { data } = $props();
 
@@ -23,7 +23,7 @@
 			}
 			// el buzón vive en el cliente y hay que releerlo para que la campana lo cuente ya
 			await buzon.cargar(data.supabase, data.miId, true);
-			await invalidateAll();
+			await refreshAll();
 			toast.success('Apuntado en el buzón', { description: meta.titulo });
 		}, `senal-${key}`);
 	}
@@ -35,7 +35,7 @@
 				toast.error(`No se pudo: ${etiqueta}`, { description: error });
 				return;
 			}
-			await invalidateAll();
+			await refreshAll();
 			toast.success(etiqueta);
 		}, `lote-${accion}`);
 	}
@@ -44,7 +44,7 @@
 		return ocupado.envolver(async () => {
 			const error = await lanzarAccion('?/ocultarSenal', { senal: key, mostrar: String(mostrar) });
 			if (error) toast.error('No se pudo actualizar', { description: error });
-			await invalidateAll();
+			await refreshAll();
 		}, `ocultar-${key}`);
 	}
 </script>

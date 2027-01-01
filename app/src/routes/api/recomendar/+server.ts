@@ -1,8 +1,7 @@
-import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { iaDisponible } from '$lib/server/ia';
-import { embeddingsDisponibles, embeddingConsulta } from '$lib/server/embeddings';
-import { funcionActiva } from '$lib/server/ajustes';
+import { iaDisponible } from '#lib/server/ia.ts';
+import { embeddingsDisponibles, embeddingConsulta } from '#lib/server/embeddings.ts';
+import { funcionActiva } from '#lib/server/ajustes.ts';
 import {
 	MAX_CONSULTA,
 	anotarExito,
@@ -11,7 +10,7 @@ import {
 	recomendar,
 	superaElTope,
 	type CandidatoRecomendacion
-} from '$lib/server/recomendar';
+} from '#lib/server/recomendar.ts';
 
 /**
  * «Recomiéndame una actividad para…» de /descubre (SPEC-007 fase 2).
@@ -26,7 +25,7 @@ const CANDIDATOS = 60;
 /** Distancia coseno máxima. Más flojo que en el buscador: aquí filtra el modelo después. */
 const UMBRAL = 0.85;
 
-const noDisponible = (motivo: string) => json({ disponible: false, motivo });
+const noDisponible = (motivo: string) => Response.json({ disponible: false, motivo });
 
 export const POST: RequestHandler = async ({ request, locals: { supabase }, getClientAddress }) => {
 	// 1. ¿hay motor? 2. ¿está encendido? 3. ¿no está castigado por fallar?
@@ -41,10 +40,10 @@ export const POST: RequestHandler = async ({ request, locals: { supabase }, getC
 		.replace(/\s+/g, ' ')
 		.trim()
 		.slice(0, MAX_CONSULTA);
-	if (consulta.length < 4) return json({ disponible: true, ok: false, error: 'Consulta muy corta' });
+	if (consulta.length < 4) return Response.json({ disponible: true, ok: false, error: 'Consulta muy corta' });
 
 	if (superaElTope(getClientAddress())) {
-		return json(
+		return Response.json(
 			{
 				disponible: true,
 				ok: false,
@@ -76,11 +75,11 @@ export const POST: RequestHandler = async ({ request, locals: { supabase }, getC
 	}
 
 	const { data: filas, error } = await candidatos(supabase, consulta, ids);
-	if (error) return json({ disponible: true, ok: false, error: error.message }, { status: 500 });
+	if (error) return Response.json({ disponible: true, ok: false, error: error.message }, { status: 500 });
 
 	const fichas = mapear(filas ?? [], ids);
 	if (fichas.length < 3) {
-		return json({ disponible: true, ok: true, consulta, recomendaciones: [], vacio: true });
+		return Response.json({ disponible: true, ok: true, consulta, recomendaciones: [], vacio: true });
 	}
 
 	// ── vocabularios: la interpretación tiene que hablar el idioma de los filtros ──
@@ -100,11 +99,11 @@ export const POST: RequestHandler = async ({ request, locals: { supabase }, getC
 
 	if (!salida.ok) {
 		anotarFallo();
-		return json({ disponible: true, ok: false, error: salida.error }, { status: 502 });
+		return Response.json({ disponible: true, ok: false, error: salida.error }, { status: 502 });
 	}
 	anotarExito();
 
-	return json({
+	return Response.json({
 		disponible: true,
 		ok: true,
 		consulta,

@@ -1,6 +1,6 @@
 import { error } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
-import { funcionActiva } from '$lib/server/ajustes';
+import { funcionActiva } from '#lib/server/ajustes.ts';
 
 export const load: PageServerLoad = async ({ params, locals: { supabase } }) => {
 	// La RLS de 00026 devuelve 0 filas si es borrador y quien mira no es editor → 404 limpio.

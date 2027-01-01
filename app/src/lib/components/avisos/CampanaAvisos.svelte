@@ -1,11 +1,11 @@
 <script lang="ts">
 	import { MediaQuery } from 'svelte/reactivity';
-	import * as Popover from '$lib/components/ui/popover';
-	import * as Sheet from '$lib/components/ui/sheet';
+	import * as Popover from '#lib/components/ui/popover/index.ts';
+	import * as Sheet from '#lib/components/ui/sheet/index.ts';
 	import { toast } from 'svelte-sonner';
-	import { browser } from '$app/environment';
-	import { buzon, type Aviso } from '$lib/avisos/estado.svelte';
-	import { crearAcciones } from '$lib/avisos/acciones';
+	import { browser } from '$app/env';
+	import { buzon, type Aviso } from '#lib/avisos/estado.svelte.ts';
+	import { crearAcciones } from '#lib/avisos/acciones.ts';
 	import TarjetaAviso from './TarjetaAviso.svelte';
 	import Compositor from './Compositor.svelte';
 	import { Bell, CheckCheck, Expand, Inbox } from '@lucide/svelte';

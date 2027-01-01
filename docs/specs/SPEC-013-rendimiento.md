@@ -66,7 +66,7 @@ Los cuatro problemas, en orden de tamaño:
    tiene que fotografiar el documento entero dos veces. La animación bonita se convertía en un
    castigo por tener catálogo.
 3. **El índice de búsqueda se construía al cargar la página** —cuando nadie ha buscado nada— y se
-   reconstruía entero en cada `invalidateAll()`, o sea cada vez que se guardaba un favorito.
+   reconstruía entero en cada `refreshAll()`, o sea cada vez que se guardaba un favorito.
 4. **Los valores de faceta se recalculaban sin parar.** Filtrar y contar piden los valores de cada
    recurso muchas veces (contar una faceta implica filtrar por todas las demás): con 7 facetas y
    2.000 recursos, decenas de miles de llamadas por tecla pulsada, y la de `formato` desmonta URLs

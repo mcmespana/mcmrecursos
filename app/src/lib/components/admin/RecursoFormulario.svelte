@@ -1,13 +1,13 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import { Button } from '$lib/components/ui/button';
-	import { Input } from '$lib/components/ui/input';
-	import { Textarea } from '$lib/components/ui/textarea';
-	import SelectorTags from '$lib/components/SelectorTags.svelte';
-	import SelectorMultiple from '$lib/components/SelectorMultiple.svelte';
-	import IconoFormato from '$lib/components/IconoFormato.svelte';
-	import AvisoDuplicados from '$lib/components/AvisoDuplicados.svelte';
-	import { FORMATOS, formatoEfectivo } from '$lib/catalogo/formatos';
+	import { Button } from '#lib/components/ui/button/index.ts';
+	import { Input } from '#lib/components/ui/input/index.ts';
+	import { Textarea } from '#lib/components/ui/textarea/index.ts';
+	import SelectorTags from '#lib/components/SelectorTags.svelte';
+	import SelectorMultiple from '#lib/components/SelectorMultiple.svelte';
+	import IconoFormato from '#lib/components/IconoFormato.svelte';
+	import AvisoDuplicados from '#lib/components/AvisoDuplicados.svelte';
+	import { FORMATOS, formatoEfectivo } from '#lib/catalogo/formatos.ts';
 	import { toast } from 'svelte-sonner';
 	import { Plus, Trash2 } from '@lucide/svelte';
 	import type { Snippet } from 'svelte';

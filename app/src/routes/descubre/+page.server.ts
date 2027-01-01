@@ -1,7 +1,7 @@
 import type { PageServerLoad } from './$types';
-import { iaDisponible } from '$lib/server/ia';
-import { funcionActiva } from '$lib/server/ajustes';
-import { cargarDatosCatalogo } from '$lib/catalogo/cargar';
+import { iaDisponible } from '#lib/server/ia.ts';
+import { funcionActiva } from '#lib/server/ajustes.ts';
+import { cargarDatosCatalogo } from '#lib/catalogo/cargar.ts';
 
 /**
  * Descubre reparte el mismo catálogo que la portada, y por el mismo motivo se carga aquí y no en

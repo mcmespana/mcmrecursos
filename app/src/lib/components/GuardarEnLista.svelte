@@ -1,11 +1,11 @@
 <script lang="ts">
 	import type { SupabaseClient, Session } from '@supabase/supabase-js';
-	import * as Popover from '$lib/components/ui/popover';
-	import { Button, buttonVariants } from '$lib/components/ui/button';
-	import { Input } from '$lib/components/ui/input';
+	import * as Popover from '#lib/components/ui/popover/index.ts';
+	import { Button, buttonVariants } from '#lib/components/ui/button/index.ts';
+	import { Input } from '#lib/components/ui/input/index.ts';
 	import { toast } from 'svelte-sonner';
 	import { Check, ListPlus, Plus } from '@lucide/svelte';
-	import { socialLocal } from '$lib/social/local.svelte';
+	import { socialLocal } from '#lib/social/local.svelte.ts';
 
 	let {
 		supabase,

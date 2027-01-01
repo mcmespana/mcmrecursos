@@ -1,6 +1,6 @@
 <script lang="ts">
-	import * as Avatar from '$lib/components/ui/avatar';
-	import { buzon, haceCuanto, vencimiento, type Aviso } from '$lib/avisos/estado.svelte';
+	import * as Avatar from '#lib/components/ui/avatar/index.ts';
+	import { buzon, haceCuanto, vencimiento, type Aviso } from '#lib/avisos/estado.svelte.ts';
 	import {
 		Bell,
 		Calendar,

@@ -2,11 +2,11 @@
 	import { untrack } from 'svelte';
 	import { fade } from 'svelte/transition';
 	import { SvelteMap, SvelteSet } from 'svelte/reactivity';
-	import { browser } from '$app/environment';
+	import { browser } from '$app/env';
 	import { replaceState } from '$app/navigation';
 	import { page } from '$app/state';
 	import { toast } from 'svelte-sonner';
-	import type { RecursoCatalogo } from '$lib/catalogo/tipos';
+	import type { RecursoCatalogo } from '#lib/catalogo/tipos.ts';
 	import {
 		FAMILIA_BADGE,
 		FAMILIA_FONDO,
@@ -18,18 +18,18 @@
 		miniatura,
 		resumirEdades,
 		vocabularioEdades
-	} from '$lib/catalogo/tipos';
-	import { construirFacetas, filtrar, relacionar, type Seleccion } from '$lib/catalogo/filtros';
-	import { crearPreset, esPresetActivo, presetDeSeleccion, type Preset } from '$lib/catalogo/presets';
-	import PresetsChips from '$lib/components/PresetsChips.svelte';
-	import RecursoFicha from '$lib/components/RecursoFicha.svelte';
-	import LoginDialog from '$lib/components/LoginDialog.svelte';
-	import AvisoLocal from '$lib/components/AvisoLocal.svelte';
-	import Estrellas from '$lib/components/Estrellas.svelte';
-	import { socialLocal } from '$lib/social/local.svelte';
-	import { Badge } from '$lib/components/ui/badge';
-	import { Button } from '$lib/components/ui/button';
-	import { Input } from '$lib/components/ui/input';
+	} from '#lib/catalogo/tipos.ts';
+	import { construirFacetas, filtrar, relacionar, type Seleccion } from '#lib/catalogo/filtros.ts';
+	import { crearPreset, esPresetActivo, presetDeSeleccion, type Preset } from '#lib/catalogo/presets.ts';
+	import PresetsChips from '#lib/components/PresetsChips.svelte';
+	import RecursoFicha from '#lib/components/RecursoFicha.svelte';
+	import LoginDialog from '#lib/components/LoginDialog.svelte';
+	import AvisoLocal from '#lib/components/AvisoLocal.svelte';
+	import Estrellas from '#lib/components/Estrellas.svelte';
+	import { socialLocal } from '#lib/social/local.svelte.ts';
+	import { Badge } from '#lib/components/ui/badge/index.ts';
+	import { Button } from '#lib/components/ui/button/index.ts';
+	import { Input } from '#lib/components/ui/input/index.ts';
 	import { Eye, Heart, Plus, RotateCcw, SearchX, Shuffle, Sparkles, X } from '@lucide/svelte';
 
 	let { data } = $props();

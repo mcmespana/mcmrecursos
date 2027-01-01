@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { Button } from '$lib/components/ui/button';
-	import FormularioSugerencia from '$lib/components/comunidad/FormularioSugerencia.svelte';
-	import { comunidad } from '$lib/comunidad/estado.svelte';
+	import { Button } from '#lib/components/ui/button/index.ts';
+	import FormularioSugerencia from '#lib/components/comunidad/FormularioSugerencia.svelte';
+	import { comunidad } from '#lib/comunidad/estado.svelte.ts';
 	import { BellRing, Bug, Lightbulb, Search, Send } from '@lucide/svelte';
 
 	/**

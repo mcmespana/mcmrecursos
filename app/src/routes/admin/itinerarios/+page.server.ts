@@ -1,6 +1,6 @@
 import { fail } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
-import { exigirRol } from '$lib/server/permisos';
+import { exigirRol } from '#lib/server/permisos.ts';
 
 /** Crear y publicar itinerarios es cosa de editores y administradores (SPEC-015 §decisión 5). */
 const ROLES = ['editor', 'administrador'];

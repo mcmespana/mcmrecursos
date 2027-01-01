@@ -1,6 +1,6 @@
 import { fail, redirect } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
-import { rutaInterna } from '$lib/server/rutas';
+import { rutaInterna } from '#lib/server/rutas.ts';
 
 // Login de administración con email + contraseña (Supabase), alternativa a Google OAuth.
 // Sin credenciales en el código: el usuario se crea en Supabase (ver docs/05-configuracion-servicios.md §4).

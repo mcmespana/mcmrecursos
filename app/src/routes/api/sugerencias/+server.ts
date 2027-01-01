@@ -1,4 +1,3 @@
-import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 
 /**
@@ -14,11 +13,11 @@ export const POST: RequestHandler = async ({ request, locals: { supabase } }) =>
 	try {
 		cuerpo = await request.json();
 	} catch {
-		return json({ mensaje: 'Petición mal formada' }, { status: 400 });
+		return Response.json({ mensaje: 'Petición mal formada' }, { status: 400 });
 	}
 
 	const mensaje = typeof cuerpo.mensaje === 'string' ? cuerpo.mensaje.trim() : '';
-	if (!mensaje) return json({ mensaje: 'La sugerencia está vacía' }, { status: 400 });
+	if (!mensaje) return Response.json({ mensaje: 'La sugerencia está vacía' }, { status: 400 });
 
 	const TIPOS = ['idea', 'problema', 'falta', 'otro'];
 	const tipo = typeof cuerpo.tipo === 'string' && TIPOS.includes(cuerpo.tipo) ? cuerpo.tipo : 'otro';
@@ -31,7 +30,7 @@ export const POST: RequestHandler = async ({ request, locals: { supabase } }) =>
 		dispositivo: typeof cuerpo.dispositivo === 'string' ? cuerpo.dispositivo : null
 	});
 
-	if (error) return json({ mensaje: error.message }, { status: 400 });
+	if (error) return Response.json({ mensaje: error.message }, { status: 400 });
 
-	return json({ ok: true, id: data });
+	return Response.json({ ok: true, id: data });
 };

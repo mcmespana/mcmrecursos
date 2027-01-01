@@ -1,16 +1,16 @@
 <script lang="ts">
 	import { fade } from 'svelte/transition';
-	import * as Dialog from '$lib/components/ui/dialog';
-	import { Button } from '$lib/components/ui/button';
-	import { Input } from '$lib/components/ui/input';
-	import type { FacetaDef, Seleccion } from '$lib/catalogo/filtros';
+	import * as Dialog from '#lib/components/ui/dialog/index.ts';
+	import { Button } from '#lib/components/ui/button/index.ts';
+	import { Input } from '#lib/components/ui/input/index.ts';
+	import type { FacetaDef, Seleccion } from '#lib/catalogo/filtros.ts';
 	import {
 		esPresetActivo,
 		nombreSugerido,
 		seleccionDePreset,
 		seleccionVacia,
 		type Preset
-	} from '$lib/catalogo/presets';
+	} from '#lib/catalogo/presets.ts';
 	import { BookmarkPlus, Check, Sparkles } from '@lucide/svelte';
 
 	/**

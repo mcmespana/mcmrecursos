@@ -1,6 +1,6 @@
 import type { PageServerLoad } from './$types';
-import { cargarDatosCatalogo } from '$lib/catalogo/cargar';
-import { funcionActiva } from '$lib/server/ajustes';
+import { cargarDatosCatalogo } from '#lib/catalogo/cargar.ts';
+import { funcionActiva } from '#lib/server/ajustes.ts';
 
 /**
  * El catálogo se carga en el SERVIDOR, no en el navegador.

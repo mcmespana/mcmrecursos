@@ -6,7 +6,7 @@
 > de la cabecera. Lo de aquí vale como historia de por qué existe `recursos.tarea`; para cómo
 > funciona hoy, mira la 016. Las **señales** siguen vigentes en contenido, pero su presentación se
 > rediseñó el 2026-08-15 (tres niveles de gravedad, el número como héroe): lo que manda ahora es
-> `$lib/components/admin/RejillaSenales.svelte`, no la descripción de §Experiencia de usuario.
+> `#lib/components/admin/RejillaSenales.svelte`, no la descripción de §Experiencia de usuario.
 > **Depende de:** SPEC-008 (panel admin), SPEC-011 (formatos), SPEC-010 (IA y embeddings)
 
 ## Objetivo
@@ -169,7 +169,7 @@ quién es. No hay tareas privadas: es una lista de equipo, no una libreta person
 
 - **Un campo y Enter.** Apuntar tiene que costar menos que abrir WhatsApp. Lo demás (prioridad,
   asignar, detalle) se rellena después sobre la tarea ya creada.
-- Cada tarea: casilla para marcarla hecha (con «Deshacer», `$lib/deshacer.ts`), título editable en
+- Cada tarea: casilla para marcarla hecha (con «Deshacer», `#lib/deshacer.ts`), título editable en
   sitio, avatar de quien la tiene asignada (menú para cambiarlo), pastilla de prioridad, y —si lleva
   `recurso_id`— un enlace a esa ficha.
 - Filtros simples: **Abiertas** (por defecto) · **Mías** · **Hechas**. Las hechas se ven, en gris y

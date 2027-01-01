@@ -1,9 +1,9 @@
 <script lang="ts">
-	import * as Popover from '$lib/components/ui/popover';
-	import { Input } from '$lib/components/ui/input';
-	import { buttonVariants } from '$lib/components/ui/button';
+	import * as Popover from '#lib/components/ui/popover/index.ts';
+	import { Input } from '#lib/components/ui/input/index.ts';
+	import { buttonVariants } from '#lib/components/ui/button/index.ts';
 	import { Check, ChevronDown } from '@lucide/svelte';
-	import { normalizarConsulta } from '$lib/catalogo/filtros';
+	import { normalizarConsulta } from '#lib/catalogo/filtros.ts';
 
 	let {
 		etiqueta,

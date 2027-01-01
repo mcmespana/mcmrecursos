@@ -1,13 +1,13 @@
 import { fail } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
-import { clasificarRecurso, type VocabulariosIa } from '$lib/server/ia';
-import { extraerTextoDrive } from '$lib/server/drive';
-import { resolverFormato } from '$lib/server/formatos';
-import { camposDelFormulario, guardarRelacionados } from '$lib/server/recursos';
-import { slugTag } from '$lib/catalogo/tags';
-import { embeddingsDisponibles, embeddingsDocumentos } from '$lib/server/embeddings';
-import { exigirRol } from '$lib/server/permisos';
-import { funcionActiva } from '$lib/server/ajustes';
+import { clasificarRecurso, type VocabulariosIa } from '#lib/server/ia.ts';
+import { extraerTextoDrive } from '#lib/server/drive.ts';
+import { resolverFormato } from '#lib/server/formatos.ts';
+import { camposDelFormulario, guardarRelacionados } from '#lib/server/recursos.ts';
+import { slugTag } from '#lib/catalogo/tags.ts';
+import { embeddingsDisponibles, embeddingsDocumentos } from '#lib/server/embeddings.ts';
+import { exigirRol } from '#lib/server/permisos.ts';
+import { funcionActiva } from '#lib/server/ajustes.ts';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
 const ESTADOS_PENDIENTES = ['borrador', 'subido_usuario', 'pendiente_revision', 'revisar_ia'];

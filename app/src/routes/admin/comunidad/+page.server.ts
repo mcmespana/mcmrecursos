@@ -1,6 +1,6 @@
 import { error, fail, redirect } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
-import { exigirRol } from '$lib/server/permisos';
+import { exigirRol } from '#lib/server/permisos.ts';
 
 /**
  * `/admin/comunidad` — lo que llega de fuera (SPEC-017 §4).

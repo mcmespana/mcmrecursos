@@ -1,5 +1,5 @@
-import { browser } from '$app/environment';
-import { socialLocal } from '$lib/social/local.svelte';
+import { browser } from '$app/env';
+import { socialLocal } from '#lib/social/local.svelte.ts';
 import type { PageLoad } from './$types';
 
 export const load: PageLoad = async ({ parent }) => {

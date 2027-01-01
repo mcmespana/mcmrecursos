@@ -1,4 +1,4 @@
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import { SvelteMap, SvelteSet } from 'svelte/reactivity';
 
 const CLAVE = 'mcm-social-local';
@@ -112,7 +112,7 @@ class SocialLocal {
 		this.guardar();
 	}
 
-	/** Devuelve al sitio una lista recién borrada: es el «Deshacer» del aviso (`$lib/deshacer`). */
+	/** Devuelve al sitio una lista recién borrada: es el «Deshacer» del aviso (`#lib/deshacer`). */
 	restaurarLista(lista: ListaLocal) {
 		if (this.listas.some((l) => l.id === lista.id)) return;
 		this.listas = [...this.listas, lista];

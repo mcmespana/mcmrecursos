@@ -1,17 +1,17 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import { invalidateAll } from '$app/navigation';
+	import { refreshAll } from '$app/navigation';
 	import { SvelteSet } from 'svelte/reactivity';
-	import { Button } from '$lib/components/ui/button';
-	import { Input } from '$lib/components/ui/input';
-	import * as Sheet from '$lib/components/ui/sheet';
-	import RecursoFormulario from '$lib/components/admin/RecursoFormulario.svelte';
-	import IconoFormato from '$lib/components/IconoFormato.svelte';
+	import { Button } from '#lib/components/ui/button/index.ts';
+	import { Input } from '#lib/components/ui/input/index.ts';
+	import * as Sheet from '#lib/components/ui/sheet/index.ts';
+	import RecursoFormulario from '#lib/components/admin/RecursoFormulario.svelte';
+	import IconoFormato from '#lib/components/IconoFormato.svelte';
 	import { toast } from 'svelte-sonner';
-	import { lanzarAccion } from '$lib/acciones.svelte';
-	import { accionRetardada } from '$lib/deshacer';
-	import { crearSeleccion } from '$lib/seleccion.svelte';
-	import { normalizarConsulta } from '$lib/catalogo/filtros';
+	import { lanzarAccion } from '#lib/acciones.svelte.ts';
+	import { accionRetardada } from '#lib/deshacer.ts';
+	import { crearSeleccion } from '#lib/seleccion.svelte.ts';
+	import { normalizarConsulta } from '#lib/catalogo/filtros.ts';
 	import {
 		ArrowDownUp,
 		Check,
@@ -78,7 +78,7 @@
 			ejecutar: () => lanzarAccion('?/eliminar', { id: r.id }),
 			ondeshacer: () => eliminados.delete(r.id),
 			onhecho: async () => {
-				await invalidateAll();
+				await refreshAll();
 				eliminados.delete(r.id);
 			}
 		});
@@ -108,7 +108,7 @@
 			return async ({ result }: any) => {
 				loteAnalizando = false;
 				if (result.type === 'success' && result.data?.ok) {
-					await invalidateAll();
+					await refreshAll();
 					const { procesados, restantes } = result.data;
 					toast.success(`Analizados ${procesados} recurso${procesados === 1 ? '' : 's'}`, {
 						description: restantes ? `Quedan ~${restantes}. Pulsa otra vez para seguir.` : 'No quedan pendientes.'
@@ -151,7 +151,7 @@
 			return async ({ result }: any) => {
 				detectandoFormatos = false;
 				if (result.type === 'success' && result.data?.ok) {
-					await invalidateAll();
+					await refreshAll();
 					const { procesados, restantes } = result.data;
 					toast.success(`Formato detectado en ${procesados} recurso${procesados === 1 ? '' : 's'}`, {
 						description: restantes
@@ -265,7 +265,7 @@
 	 * abiertos y cerrados; esto es un rato de tarde contra diez minutos.
 	 *
 	 * La mecánica de marcar (rango con shift, «marcar todo lo filtrado») vive en
-	 * `$lib/seleccion.svelte.ts` para poder probarla sin sesión de administrador.
+	 * `#lib/seleccion.svelte.ts` para poder probarla sin sesión de administrador.
 	 */
 	const seleccion = crearSeleccion<any>({
 		visibles: () => visibles,
@@ -301,7 +301,7 @@
 				toast.error('No se pudo aplicar', { description: error });
 				return;
 			}
-			await invalidateAll();
+			await refreshAll();
 			toast.success(`${NOMBRE_OPERACION[operacion] ?? 'Hecho'} en ${ids.length} recursos`);
 			seleccion.limpiar();
 			loteEstado = '';
@@ -331,7 +331,7 @@
 				for (const r of filas) eliminados.delete(r.id);
 			},
 			onhecho: async () => {
-				await invalidateAll();
+				await refreshAll();
 				for (const r of filas) eliminados.delete(r.id);
 			}
 		});
@@ -342,7 +342,7 @@
 			cambiandoEstado.add(id);
 			return async ({ result }: any) => {
 				cambiandoEstado.delete(id);
-				if (result.type === 'success') await invalidateAll();
+				if (result.type === 'success') await refreshAll();
 				else toast.error('No se pudo cambiar el estado', { description: result.data?.error });
 			};
 		};
@@ -355,7 +355,7 @@
 			return async ({ result }: any) => {
 				versionando.delete(id);
 				if (result.type === 'success') {
-					await invalidateAll();
+					await refreshAll();
 					const nuevo = data.recursos.find((r: any) => r.id === result.data?.nuevoId);
 					if (nuevo) {
 						editando = nuevo;
@@ -374,7 +374,7 @@
 		const creado = creando;
 		editando = null;
 		creando = false;
-		await invalidateAll();
+		await refreshAll();
 		toast.success(creado ? `Recurso ${result.data?.id ?? ''} creado` : 'Recurso guardado');
 	}
 

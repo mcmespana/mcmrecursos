@@ -1,4 +1,4 @@
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import { toast } from 'svelte-sonner';
 
 /**
@@ -42,7 +42,7 @@ export interface OpcionesRetardo {
 	ejecutar: () => Promise<string | null | void>;
 	/** Revierte el cambio optimista de la pantalla (al pulsar «Deshacer» o si la acción falla). */
 	ondeshacer?: () => void;
-	/** Se llama cuando la acción ha terminado bien: aquí va el `invalidateAll()`. */
+	/** Se llama cuando la acción ha terminado bien: aquí va el `refreshAll()`. */
 	onhecho?: () => void;
 }
 

@@ -1,11 +1,11 @@
 <script lang="ts">
-	import * as Dialog from '$lib/components/ui/dialog';
-	import { Button } from '$lib/components/ui/button';
-	import { Input } from '$lib/components/ui/input';
-	import { Badge } from '$lib/components/ui/badge';
-	import IconoFormato from '$lib/components/IconoFormato.svelte';
-	import { limpiarNombre } from '$lib/catalogo/tipos';
-	import { normalizarConsulta } from '$lib/catalogo/filtros';
+	import * as Dialog from '#lib/components/ui/dialog/index.ts';
+	import { Button } from '#lib/components/ui/button/index.ts';
+	import { Input } from '#lib/components/ui/input/index.ts';
+	import { Badge } from '#lib/components/ui/badge/index.ts';
+	import IconoFormato from '#lib/components/IconoFormato.svelte';
+	import { limpiarNombre } from '#lib/catalogo/tipos.ts';
+	import { normalizarConsulta } from '#lib/catalogo/filtros.ts';
 	import { Search, X } from '@lucide/svelte';
 
 	/**

@@ -1,5 +1,5 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { env } from '$env/dynamic/private';
+import * as env from '$app/env/private';
 
 /**
  * Ajustes de la app (tabla `recursos.ajuste`): interruptores que se pueden mover desde
@@ -61,7 +61,7 @@ async function leerAjuste(supabase: SupabaseClient<any, any>, clave: string): Pr
 export async function funcionActiva(
 	supabase: SupabaseClient<any, any>,
 	clave: string,
-	opciones: { variableEntorno?: string; porDefecto?: boolean } = {}
+	opciones: { variableEntorno?: keyof typeof env; porDefecto?: boolean } = {}
 ): Promise<boolean> {
 	const { variableEntorno, porDefecto = true } = opciones;
 
@@ -73,6 +73,6 @@ export async function funcionActiva(
 }
 
 /** ¿Hay un `DESCUBRE_IA` (o similar) en el entorno mandando por encima del panel? */
-export function forzadoPorEntorno(variableEntorno: string): boolean {
+export function forzadoPorEntorno(variableEntorno: keyof typeof env): boolean {
 	return comoBooleano(env[variableEntorno]) !== null;
 }
