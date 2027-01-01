@@ -1,9 +1,9 @@
 import { fail } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
-import { iaDisponible } from '$lib/server/ia';
-import { embeddingsDisponibles } from '$lib/server/embeddings';
-import { forzadoPorEntorno, funcionActiva, limpiarCacheAjustes } from '$lib/server/ajustes';
-import { exigirAdmin, exigirAdminEnPagina } from '$lib/server/permisos';
+import { iaDisponible } from '#lib/server/ia.ts';
+import { embeddingsDisponibles } from '#lib/server/embeddings.ts';
+import { forzadoPorEntorno, funcionActiva, limpiarCacheAjustes } from '#lib/server/ajustes.ts';
+import { exigirAdmin, exigirAdminEnPagina } from '#lib/server/permisos.ts';
 
 const ROLES = ['consulta', 'edicion_local', 'editor', 'administrador', 'consulta_externa'];
 const ORIGENES_FACETA = ['columna', 'extra', 'tag', 'autor', 'mcm_local'];

@@ -1,12 +1,12 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import { invalidateAll } from '$app/navigation';
-	import { Button } from '$lib/components/ui/button';
-	import { Input } from '$lib/components/ui/input';
-	import * as Tabs from '$lib/components/ui/tabs';
+	import { refreshAll } from '$app/navigation';
+	import { Button } from '#lib/components/ui/button/index.ts';
+	import { Input } from '#lib/components/ui/input/index.ts';
+	import * as Tabs from '#lib/components/ui/tabs/index.ts';
 	import { toast } from 'svelte-sonner';
-	import { crearOcupado } from '$lib/acciones.svelte';
-	import { describirFiltros } from '$lib/catalogo/presets';
+	import { crearOcupado } from '#lib/acciones.svelte.ts';
+	import { describirFiltros } from '#lib/catalogo/presets.ts';
 	import {
 		ExternalLink,
 		Eye,
@@ -35,7 +35,7 @@
 		return ocupado.enhance(async ({ result, update }: any) => {
 			if (result.type === 'success') {
 				toast.success(mensaje);
-				await invalidateAll();
+				await refreshAll();
 				// los formularios de alta se limpian; los de edición se rehidratan del load
 				await update({ reset: true });
 			} else {

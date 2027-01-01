@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import { invalidateAll } from '$app/navigation';
-	import { Button } from '$lib/components/ui/button';
+	import { refreshAll } from '$app/navigation';
+	import { Button } from '#lib/components/ui/button/index.ts';
 	import { toast } from 'svelte-sonner';
-	import { crearOcupado } from '$lib/acciones.svelte';
+	import { crearOcupado } from '#lib/acciones.svelte.ts';
 	import { CloudAlert, FileSpreadsheet, ShieldCheck } from '@lucide/svelte';
 
 	let { data } = $props();
@@ -24,7 +24,7 @@
 		return ocupado.enhance(async ({ result }: any) => {
 			if (result.type === 'success') {
 				toast.success('En la próxima sincronización se aplicará la versión del Sheet');
-				await invalidateAll();
+				await refreshAll();
 			} else {
 				toast.error('No se pudo resolver', { description: result.data?.error });
 			}

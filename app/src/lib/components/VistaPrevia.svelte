@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { proporcionVistaPrevia, type ClaveFormato } from '$lib/catalogo/formatos';
-	import { Button } from '$lib/components/ui/button';
+	import { proporcionVistaPrevia, type ClaveFormato } from '#lib/catalogo/formatos.ts';
+	import { Button } from '#lib/components/ui/button/index.ts';
 	import { ExternalLink, X } from '@lucide/svelte';
 
 	/**

@@ -1,15 +1,15 @@
 <script lang="ts">
-	import { browser } from '$app/environment';
+	import { browser } from '$app/env';
 	import { goto } from '$app/navigation';
-	import { Button } from '$lib/components/ui/button';
-	import { Input } from '$lib/components/ui/input';
-	import { Textarea } from '$lib/components/ui/textarea';
-	import SelectorTags from '$lib/components/SelectorTags.svelte';
-	import SelectorMultiple from '$lib/components/SelectorMultiple.svelte';
-	import IconoFormato from '$lib/components/IconoFormato.svelte';
-	import AvisoDuplicados from '$lib/components/AvisoDuplicados.svelte';
-	import { FORMATOS, formatoEfectivo } from '$lib/catalogo/formatos';
-	import { socialLocal } from '$lib/social/local.svelte';
+	import { Button } from '#lib/components/ui/button/index.ts';
+	import { Input } from '#lib/components/ui/input/index.ts';
+	import { Textarea } from '#lib/components/ui/textarea/index.ts';
+	import SelectorTags from '#lib/components/SelectorTags.svelte';
+	import SelectorMultiple from '#lib/components/SelectorMultiple.svelte';
+	import IconoFormato from '#lib/components/IconoFormato.svelte';
+	import AvisoDuplicados from '#lib/components/AvisoDuplicados.svelte';
+	import { FORMATOS, formatoEfectivo } from '#lib/catalogo/formatos.ts';
+	import { socialLocal } from '#lib/social/local.svelte.ts';
 	import { toast } from 'svelte-sonner';
 	import { ChevronDown, Link2, Plus, Send, Sparkles, Trash2 } from '@lucide/svelte';
 

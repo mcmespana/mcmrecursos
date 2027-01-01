@@ -1,4 +1,4 @@
-import { detectarFormato, formatoDeMime, necesitaConsultaDrive } from '$lib/catalogo/formatos';
+import { detectarFormato, formatoDeMime, necesitaConsultaDrive } from '#lib/catalogo/formatos.ts';
 import { mimeDeDrive } from './drive';
 
 /**

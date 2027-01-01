@@ -1,11 +1,11 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import { invalidateAll } from '$app/navigation';
-	import * as Avatar from '$lib/components/ui/avatar';
-	import { Input } from '$lib/components/ui/input';
+	import { refreshAll } from '$app/navigation';
+	import * as Avatar from '#lib/components/ui/avatar/index.ts';
+	import { Input } from '#lib/components/ui/input/index.ts';
 	import { toast } from 'svelte-sonner';
-	import { normalizarConsulta } from '$lib/catalogo/filtros';
-	import { crearOcupado } from '$lib/acciones.svelte';
+	import { normalizarConsulta } from '#lib/catalogo/filtros.ts';
+	import { crearOcupado } from '#lib/acciones.svelte.ts';
 
 	let { data } = $props();
 
@@ -33,10 +33,10 @@
 		return ocupado.enhance(async ({ result }: any) => {
 			if (result.type === 'success') {
 				toast.success('Actualizado');
-				await invalidateAll();
+				await refreshAll();
 			} else {
 				toast.error('No se pudo actualizar', { description: result.data?.error });
-				await invalidateAll();
+				await refreshAll();
 			}
 		});
 	}

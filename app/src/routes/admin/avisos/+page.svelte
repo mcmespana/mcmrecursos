@@ -1,13 +1,13 @@
 <script lang="ts">
-	import { browser } from '$app/environment';
+	import { browser } from '$app/env';
 	import { toast } from 'svelte-sonner';
-	import { Input } from '$lib/components/ui/input';
-	import * as Avatar from '$lib/components/ui/avatar';
-	import TarjetaAviso from '$lib/components/avisos/TarjetaAviso.svelte';
-	import Compositor from '$lib/components/avisos/Compositor.svelte';
-	import { buzon, type Aviso } from '$lib/avisos/estado.svelte';
-	import { crearAcciones } from '$lib/avisos/acciones';
-	import { normalizarConsulta } from '$lib/catalogo/filtros';
+	import { Input } from '#lib/components/ui/input/index.ts';
+	import * as Avatar from '#lib/components/ui/avatar/index.ts';
+	import TarjetaAviso from '#lib/components/avisos/TarjetaAviso.svelte';
+	import Compositor from '#lib/components/avisos/Compositor.svelte';
+	import { buzon, type Aviso } from '#lib/avisos/estado.svelte.ts';
+	import { crearAcciones } from '#lib/avisos/acciones.ts';
+	import { normalizarConsulta } from '#lib/catalogo/filtros.ts';
 	import { CheckCheck, Inbox, Users } from '@lucide/svelte';
 
 	/**

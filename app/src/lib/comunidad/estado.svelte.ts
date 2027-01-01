@@ -1,4 +1,4 @@
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 
 /**
  * Estado compartido de las dos puertas que abre SPEC-017: el modal de bienvenida (lista de

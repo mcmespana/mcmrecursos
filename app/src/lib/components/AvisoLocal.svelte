@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Button } from '$lib/components/ui/button';
+	import { Button } from '#lib/components/ui/button/index.ts';
 	import { HardDrive, X } from '@lucide/svelte';
 	import { fly } from 'svelte/transition';
 

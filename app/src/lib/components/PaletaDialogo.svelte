@@ -1,10 +1,10 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
-	import * as Command from '$lib/components/ui/command';
-	import IconoFormato from '$lib/components/IconoFormato.svelte';
-	import { iconoDeTipo } from '$lib/catalogo/tipos';
-	import { normalizarConsulta } from '$lib/catalogo/filtros';
+	import * as Command from '#lib/components/ui/command/index.ts';
+	import IconoFormato from '#lib/components/IconoFormato.svelte';
+	import { iconoDeTipo } from '#lib/catalogo/tipos.ts';
+	import { normalizarConsulta } from '#lib/catalogo/filtros.ts';
 	import type { SupabaseClient } from '@supabase/supabase-js';
 	import { Inbox, ListChecks, Moon, Route, Search, Send, Shield, Sparkles, Sun } from '@lucide/svelte';
 	import { toggleMode } from 'mode-watcher';

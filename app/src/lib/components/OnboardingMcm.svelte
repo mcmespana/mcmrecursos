@@ -1,6 +1,6 @@
 <script lang="ts">
-	import * as Dialog from '$lib/components/ui/dialog';
-	import { Button } from '$lib/components/ui/button';
+	import * as Dialog from '#lib/components/ui/dialog/index.ts';
+	import { Button } from '#lib/components/ui/button/index.ts';
 	import { invalidate } from '$app/navigation';
 	import { toast } from 'svelte-sonner';
 	import { Check, MapPin } from '@lucide/svelte';

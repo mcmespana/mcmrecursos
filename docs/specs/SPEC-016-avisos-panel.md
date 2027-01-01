@@ -74,7 +74,7 @@ a la vista.
 
 ## Arquitectura en el cliente
 
-Un único store de módulo, `$lib/avisos/estado.svelte.ts`, compartido por la campana y la pantalla
+Un único store de módulo, `#lib/avisos/estado.svelte.ts`, compartido por la campana y la pantalla
 completa. Es la única copia de la verdad en el cliente: si cierras una tarea en el panel flotante,
 el número de la campana y la pastilla de la navegación bajan en el mismo fotograma, sin recargar.
 
@@ -82,7 +82,7 @@ el número de la campana y la pastilla de la navegación bajan en el mismo fotog
   cargada, los conteos **se derivan de lo que hay en pantalla** — eso es lo que hace que las
   acciones optimistas se noten al instante.
 - Todas las acciones son optimistas con reversión si el servidor dice que no.
-- Las acciones viven aparte, en `$lib/avisos/acciones.ts`, para que el panel y la pantalla completa
+- Las acciones viven aparte, en `#lib/avisos/acciones.ts`, para que el panel y la pantalla completa
   se comporten igual por construcción y no por disciplina.
 
 ## Experiencia de usuario

@@ -319,7 +319,7 @@ evita que la deriva siga creciendo.
 
 Un repaso así tiende a producir listas de cosas malas. Estas están bien y conviene no menearlas:
 
-- **Deshacer en vez de confirmar** (`$lib/deshacer.ts`). Es la mejor decisión de interacción del
+- **Deshacer en vez de confirmar** (`#lib/deshacer.ts`). Es la mejor decisión de interacción del
   proyecto y está aplicada con criterio, distinguiendo lo irreversible de lo reversible.
 - **El formulario de `/enviar`** por dentro: fricción mínima, microcopia honesta, clasificación
   opcional plegada.

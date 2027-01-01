@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { browser } from '$app/environment';
-	import type { RecursoCatalogo } from '$lib/catalogo/tipos';
+	import { browser } from '$app/env';
+	import type { RecursoCatalogo } from '#lib/catalogo/tipos.ts';
 	import {
 		FAMILIA_BADGE,
 		FAMILIA_FONDO,
@@ -10,12 +10,12 @@
 		limpiarNombre,
 		miniatura,
 		resumirEdades
-	} from '$lib/catalogo/tipos';
-	import { FORMATOS, formatoEfectivo } from '$lib/catalogo/formatos';
-	import IconoFormato from '$lib/components/IconoFormato.svelte';
-	import { Badge } from '$lib/components/ui/badge';
-	import { Button, buttonVariants } from '$lib/components/ui/button';
-	import * as Popover from '$lib/components/ui/popover';
+	} from '#lib/catalogo/tipos.ts';
+	import { FORMATOS, formatoEfectivo } from '#lib/catalogo/formatos.ts';
+	import IconoFormato from '#lib/components/IconoFormato.svelte';
+	import { Badge } from '#lib/components/ui/badge/index.ts';
+	import { Button, buttonVariants } from '#lib/components/ui/button/index.ts';
+	import * as Popover from '#lib/components/ui/popover/index.ts';
 	import {
 		ArrowDown,
 		ArrowUp,

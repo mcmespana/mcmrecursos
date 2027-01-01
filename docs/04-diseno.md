@@ -147,7 +147,7 @@ el estado se sigue viendo aunque no se mueva nada.
 **Deshacer antes que confirmar** — un «¿estás seguro?» cobra el peaje a todo el mundo para
 evitar el error de uno, y encima no salva del error que de verdad se comete: pulsar en la fila
 de al lado, que se confirma igual de rápido. El patrón por defecto en lo destructivo es el
-contrario (`$lib/deshacer.ts`):
+contrario (`#lib/deshacer.ts`):
 
 | Caso | Patrón |
 | --- | --- |

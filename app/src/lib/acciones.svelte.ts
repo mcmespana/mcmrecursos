@@ -1,5 +1,4 @@
-import type { SubmitFunction } from '@sveltejs/kit';
-import { deserialize } from '$app/forms';
+import { deserialize, type SubmitFunction } from '$app/forms';
 import { SvelteSet } from 'svelte/reactivity';
 
 /**

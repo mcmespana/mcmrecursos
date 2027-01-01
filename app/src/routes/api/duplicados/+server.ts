@@ -1,4 +1,3 @@
-import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 
 /**
@@ -20,7 +19,7 @@ export const POST: RequestHandler = async ({ request, locals: { supabase } }) =>
 	const excluir = String(cuerpo?.excluir ?? '').trim() || null;
 
 	// sin nada que comparar no se molesta a la base de datos
-	if (!enlace && (!titulo || titulo.length < 6)) return json({ duplicados: [] });
+	if (!enlace && (!titulo || titulo.length < 6)) return Response.json({ duplicados: [] });
 
 	const { data, error } = await supabase.rpc('buscar_duplicados', {
 		enlace_in: enlace,
@@ -28,6 +27,6 @@ export const POST: RequestHandler = async ({ request, locals: { supabase } }) =>
 		excluir_id: excluir
 	});
 
-	if (error) return json({ duplicados: [], error: error.message }, { status: 500 });
-	return json({ duplicados: data ?? [] });
+	if (error) return Response.json({ duplicados: [], error: error.message }, { status: 500 });
+	return Response.json({ duplicados: data ?? [] });
 };

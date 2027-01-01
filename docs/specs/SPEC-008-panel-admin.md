@@ -86,8 +86,8 @@ o quitar una temática, y eliminar. Detalles que importan:
 - Cada operación es **una sola sentencia** con `in('id', ids)` (o `upsert` de la tabla puente para
   las temáticas): se aplica a todos o a ninguno, sin quedarse a medias. La temática se busca o se
   crea por slug, igual que en el formulario, para no acabar con tres «Adviento».
-- El borrado en lote va con cuenta atrás y «Deshacer», como el de una fila (`$lib/deshacer.ts`).
-- La mecánica de marcar vive en `$lib/seleccion.svelte.ts`, fuera del componente, para poder
+- El borrado en lote va con cuenta atrás y «Deshacer», como el de una fila (`#lib/deshacer.ts`).
+- La mecánica de marcar vive en `#lib/seleccion.svelte.ts`, fuera del componente, para poder
   probarla sin sesión de administrador.
 
 **Detección de duplicados** (implementada 2026-08-04, migración `00019`). El error más fácil de

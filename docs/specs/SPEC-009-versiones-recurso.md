@@ -184,7 +184,7 @@ en su orden actual, actualizando la URL (`?r=`). En los extremos, los botones qu
 
 ## Notas de implementación
 
-- **Herencia por agregación**: se calcula en la carga del catálogo (`$lib/catalogo/cargar.ts`),
+- **Herencia por agregación**: se calcula en la carga del catálogo (`#lib/catalogo/cargar.ts`),
   que ya trae todos los recursos al cliente (AD-3). La vigente recibe stats sumadas del linaje
   y «lo mío» se mapea a la cabeza. Nada destructivo en BD.
 - **Sheet (`version_de`)**: se añade la columna a `docs/seed/recursos_seed.csv`. El cableado en

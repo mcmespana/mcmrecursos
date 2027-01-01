@@ -1,6 +1,6 @@
 import { toast } from 'svelte-sonner';
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { accionRetardada, avisoDeshacible } from '$lib/deshacer';
+import { accionRetardada, avisoDeshacible } from '#lib/deshacer.ts';
 import { buzon, type Aviso } from './estado.svelte';
 
 export type AccionAviso =

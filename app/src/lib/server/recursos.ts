@@ -1,6 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
-import { normalizarTags, partirTags, slugTag } from '$lib/catalogo/tags';
-import { FORMATOS, type ClaveFormato } from '$lib/catalogo/formatos';
+import { normalizarTags, partirTags, slugTag } from '#lib/catalogo/tags.ts';
+import { FORMATOS, type ClaveFormato } from '#lib/catalogo/formatos.ts';
 import { resolverFormato } from './formatos';
 
 type Cliente = SupabaseClient<any, 'recursos'>;

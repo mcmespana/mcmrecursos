@@ -12,7 +12,7 @@
 		ChartBar,
 		Megaphone
 	} from '@lucide/svelte';
-	import { buzon } from '$lib/avisos/estado.svelte';
+	import { buzon } from '#lib/avisos/estado.svelte.ts';
 
 	let { data, children } = $props();
 

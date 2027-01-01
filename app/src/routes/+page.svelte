@@ -2,12 +2,12 @@
 	import { flip } from 'svelte/animate';
 	import { fade } from 'svelte/transition';
 	import { SvelteMap, SvelteSet } from 'svelte/reactivity';
-	import { browser } from '$app/environment';
+	import { browser } from '$app/env';
 	import { replaceState } from '$app/navigation';
 	import { page } from '$app/state';
 	import type { Orama } from '@orama/orama';
 	import { toast } from 'svelte-sonner';
-	import type { RecursoCatalogo } from '$lib/catalogo/tipos';
+	import type { RecursoCatalogo } from '#lib/catalogo/tipos.ts';
 	import {
 		construirFacetas,
 		filtrar,
@@ -15,22 +15,22 @@
 		relacionar,
 		textoIndexable,
 		type Seleccion
-	} from '$lib/catalogo/filtros';
-	import { limpiarNombre, vocabularioEdades } from '$lib/catalogo/tipos';
-	import { crearPreset, presetDeSeleccion, type Preset } from '$lib/catalogo/presets';
-	import { avisoDeshacible } from '$lib/deshacer';
-	import RecursoCard from '$lib/components/RecursoCard.svelte';
-	import RecursoTabla from '$lib/components/RecursoTabla.svelte';
-	import FacetaFiltro from '$lib/components/FacetaFiltro.svelte';
-	import PresetsChips from '$lib/components/PresetsChips.svelte';
-	import RecursoFicha from '$lib/components/RecursoFicha.svelte';
-	import LoginDialog from '$lib/components/LoginDialog.svelte';
-	import AvisoLocal from '$lib/components/AvisoLocal.svelte';
-	import { socialLocal } from '$lib/social/local.svelte';
-	import { refrescarCatalogo } from '$lib/catalogo/refresco';
-	import { crearTransicionFicha } from '$lib/transicion.svelte';
-	import { Input } from '$lib/components/ui/input';
-	import { Button } from '$lib/components/ui/button';
+	} from '#lib/catalogo/filtros.ts';
+	import { limpiarNombre, vocabularioEdades } from '#lib/catalogo/tipos.ts';
+	import { crearPreset, presetDeSeleccion, type Preset } from '#lib/catalogo/presets.ts';
+	import { avisoDeshacible } from '#lib/deshacer.ts';
+	import RecursoCard from '#lib/components/RecursoCard.svelte';
+	import RecursoTabla from '#lib/components/RecursoTabla.svelte';
+	import FacetaFiltro from '#lib/components/FacetaFiltro.svelte';
+	import PresetsChips from '#lib/components/PresetsChips.svelte';
+	import RecursoFicha from '#lib/components/RecursoFicha.svelte';
+	import LoginDialog from '#lib/components/LoginDialog.svelte';
+	import AvisoLocal from '#lib/components/AvisoLocal.svelte';
+	import { socialLocal } from '#lib/social/local.svelte.ts';
+	import { refrescarCatalogo } from '#lib/catalogo/refresco.ts';
+	import { crearTransicionFicha } from '#lib/transicion.svelte.ts';
+	import { Input } from '#lib/components/ui/input/index.ts';
+	import { Button } from '#lib/components/ui/button/index.ts';
 	import { LayoutGrid, Rows3, Search, Send, Sparkles, X } from '@lucide/svelte';
 
 	let { data } = $props();
@@ -47,7 +47,7 @@
 	 *
 	 * Antes era un `$derived.by` sobre el catálogo, así que se indexaba en cuanto se abría la
 	 * página —cuando nadie ha buscado nada todavía— y se volvía a indexar entero en cada
-	 * `invalidateAll()`, o sea cada vez que se guardaba un favorito. Con 800 recursos eso son
+	 * `refreshAll()`, o sea cada vez que se guardaba un favorito. Con 800 recursos eso son
 	 * cientos de milisegundos de hilo principal bloqueado, gratis y a cambio de nada.
 	 *
 	 * La firma es la lista de ids: si el catálogo cambia de recursos, el índice se rehace. Un
@@ -376,7 +376,7 @@
 	 * Presets (atajos de filtros, SPEC-006 §Filtros).
 	 *
 	 * Copia local del `data.presets` para poder pintar el atajo recién guardado al instante: el
-	 * `$effect` la resincroniza cuando el `load` trae otra tanda, pero un `invalidateAll()` solo
+	 * `$effect` la resincroniza cuando el `load` trae otra tanda, pero un `refreshAll()` solo
 	 * para enseñar un chip volvería a traer el catálogo entero por una fila.
 	 */
 	let presets = $state<Preset[]>([]);

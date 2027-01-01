@@ -1,6 +1,6 @@
 import { fail } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
-import { exigirAdmin, exigirRol } from '$lib/server/permisos';
+import { exigirAdmin, exigirRol } from '#lib/server/permisos.ts';
 
 /**
  * `salud_banco()` es `security invoker`: el conteo de `olvidados` depende de leer

@@ -78,7 +78,7 @@ imágenes de personas.
 - **Dónde corre:** en **servidor** (acciones de SvelteKit), nunca en el cliente. La clave
   `GEMINI_API_KEY` vive en env; **sin clave, la funcionalidad se degrada a “no disponible”**
   y el resto de la app sigue igual (mismo patrón que `RESEND_API_KEY`). Se lee de
-  `$env/dynamic/private` para poder añadirla en Vercel sin recompilar.
+  `$app/env/private` para poder añadirla en Vercel sin recompilar.
 - **Coste bajo control:**
   - Free tier de Flash para el grueso; llamada **síncrona** cuando el editor pulsa «Analizar
     con IA», y lote bajo demanda para «analizar todo lo pendiente».

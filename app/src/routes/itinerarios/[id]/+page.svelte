@@ -1,15 +1,15 @@
 <script lang="ts">
-	import { browser } from '$app/environment';
+	import { browser } from '$app/env';
 	import { SvelteMap, SvelteSet } from 'svelte/reactivity';
 	import { toast } from 'svelte-sonner';
-	import { Badge } from '$lib/components/ui/badge';
-	import { Button } from '$lib/components/ui/button';
-	import IconoFormato from '$lib/components/IconoFormato.svelte';
-	import RecursoFicha from '$lib/components/RecursoFicha.svelte';
-	import LoginDialog from '$lib/components/LoginDialog.svelte';
-	import { socialLocal } from '$lib/social/local.svelte';
-	import { limpiarNombre, resumirEdades, vocabularioEdades } from '$lib/catalogo/tipos';
-	import type { RecursoCatalogo } from '$lib/catalogo/tipos';
+	import { Badge } from '#lib/components/ui/badge/index.ts';
+	import { Button } from '#lib/components/ui/button/index.ts';
+	import IconoFormato from '#lib/components/IconoFormato.svelte';
+	import RecursoFicha from '#lib/components/RecursoFicha.svelte';
+	import LoginDialog from '#lib/components/LoginDialog.svelte';
+	import { socialLocal } from '#lib/social/local.svelte.ts';
+	import { limpiarNombre, resumirEdades, vocabularioEdades } from '#lib/catalogo/tipos.ts';
+	import type { RecursoCatalogo } from '#lib/catalogo/tipos.ts';
 	import { ArrowLeft, ExternalLink, ListOrdered, PanelRight } from '@lucide/svelte';
 
 	/**

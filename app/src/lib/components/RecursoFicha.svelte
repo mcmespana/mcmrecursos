@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { RecursoCatalogo } from '$lib/catalogo/tipos';
+	import type { RecursoCatalogo } from '#lib/catalogo/tipos.ts';
 	import {
 		FAMILIA_BADGE,
 		FAMILIA_FONDO,
@@ -8,7 +8,7 @@
 		iconoDeTipo,
 		limpiarNombre,
 		resumirEdades
-	} from '$lib/catalogo/tipos';
+	} from '#lib/catalogo/tipos.ts';
 	import {
 		FORMATOS,
 		descargasDe,
@@ -16,20 +16,20 @@
 		urlCopia,
 		urlFavicon,
 		urlVistaPrevia
-	} from '$lib/catalogo/formatos';
-	import IconoFormato from '$lib/components/IconoFormato.svelte';
+	} from '#lib/catalogo/formatos.ts';
+	import IconoFormato from '#lib/components/IconoFormato.svelte';
 	import { toast } from 'svelte-sonner';
-	import VistaPrevia from '$lib/components/VistaPrevia.svelte';
-	import * as Sheet from '$lib/components/ui/sheet';
-	import * as Tooltip from '$lib/components/ui/tooltip';
-	import { Badge } from '$lib/components/ui/badge';
-	import { Button } from '$lib/components/ui/button';
-	import { Separator } from '$lib/components/ui/separator';
-	import Estrellas from '$lib/components/Estrellas.svelte';
-	import ComentariosRecurso from '$lib/components/ComentariosRecurso.svelte';
-	import GuardarEnLista from '$lib/components/GuardarEnLista.svelte';
-	import { comunidad } from '$lib/comunidad/estado.svelte';
-	import { miniatura } from '$lib/catalogo/tipos';
+	import VistaPrevia from '#lib/components/VistaPrevia.svelte';
+	import * as Sheet from '#lib/components/ui/sheet/index.ts';
+	import * as Tooltip from '#lib/components/ui/tooltip/index.ts';
+	import { Badge } from '#lib/components/ui/badge/index.ts';
+	import { Button } from '#lib/components/ui/button/index.ts';
+	import { Separator } from '#lib/components/ui/separator/index.ts';
+	import Estrellas from '#lib/components/Estrellas.svelte';
+	import ComentariosRecurso from '#lib/components/ComentariosRecurso.svelte';
+	import GuardarEnLista from '#lib/components/GuardarEnLista.svelte';
+	import { comunidad } from '#lib/comunidad/estado.svelte.ts';
+	import { miniatura } from '#lib/catalogo/tipos.ts';
 	import type { SupabaseClient, Session } from '@supabase/supabase-js';
 	import {
 		BellRing,

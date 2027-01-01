@@ -1,13 +1,13 @@
 <script lang="ts">
 	import '../app.css';
-	import favicon from '$lib/assets/favicon.svg';
+	import favicon from '#lib/assets/favicon.svg';
 	import { invalidate } from '$app/navigation';
 	import { ModeWatcher, toggleMode } from 'mode-watcher';
 	import { toast } from 'svelte-sonner';
-	import { Toaster } from '$lib/components/ui/sonner';
-	import { Button } from '$lib/components/ui/button';
-	import * as Avatar from '$lib/components/ui/avatar';
-	import * as DropdownMenu from '$lib/components/ui/dropdown-menu';
+	import { Toaster } from '#lib/components/ui/sonner/index.ts';
+	import { Button } from '#lib/components/ui/button/index.ts';
+	import * as Avatar from '#lib/components/ui/avatar/index.ts';
+	import * as DropdownMenu from '#lib/components/ui/dropdown-menu/index.ts';
 	import {
 		BookOpen,
 		Inbox,
@@ -20,18 +20,18 @@
 		Sparkles,
 		Sun
 	} from '@lucide/svelte';
-	import OnboardingMcm from '$lib/components/OnboardingMcm.svelte';
-	import ModalBienvenida from '$lib/components/comunidad/ModalBienvenida.svelte';
-	import PanelSugerencias from '$lib/components/comunidad/PanelSugerencias.svelte';
-	import BotonSugerencias from '$lib/components/comunidad/BotonSugerencias.svelte';
-	import { comunidad } from '$lib/comunidad/estado.svelte';
-	import CampanaAvisos from '$lib/components/avisos/CampanaAvisos.svelte';
-	import BarraProgreso from '$lib/components/BarraProgreso.svelte';
-	import PaletaComandos from '$lib/components/PaletaComandos.svelte';
-	import { browser } from '$app/environment';
+	import OnboardingMcm from '#lib/components/OnboardingMcm.svelte';
+	import ModalBienvenida from '#lib/components/comunidad/ModalBienvenida.svelte';
+	import PanelSugerencias from '#lib/components/comunidad/PanelSugerencias.svelte';
+	import BotonSugerencias from '#lib/components/comunidad/BotonSugerencias.svelte';
+	import { comunidad } from '#lib/comunidad/estado.svelte.ts';
+	import CampanaAvisos from '#lib/components/avisos/CampanaAvisos.svelte';
+	import BarraProgreso from '#lib/components/BarraProgreso.svelte';
+	import PaletaComandos from '#lib/components/PaletaComandos.svelte';
+	import { browser } from '$app/env';
 	import { page } from '$app/state';
-	import { goto, invalidateAll } from '$app/navigation';
-	import { socialLocal } from '$lib/social/local.svelte';
+	import { goto, refreshAll } from '$app/navigation';
+	import { socialLocal } from '#lib/social/local.svelte.ts';
 
 	let { data, children } = $props();
 
@@ -161,7 +161,7 @@
 			}
 			socialLocal.limpiar();
 			toast.success('Lo guardado en este dispositivo ya está en tu cuenta ✨');
-			invalidateAll();
+			refreshAll();
 		} catch {
 			toast.error('No se pudo migrar todo lo guardado en el dispositivo');
 		}

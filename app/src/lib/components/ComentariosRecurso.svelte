@@ -1,9 +1,9 @@
 <script lang="ts">
 	import type { SupabaseClient, Session } from '@supabase/supabase-js';
-	import type { Comentario } from '$lib/catalogo/tipos';
-	import { Button } from '$lib/components/ui/button';
-	import { Textarea } from '$lib/components/ui/textarea';
-	import * as Avatar from '$lib/components/ui/avatar';
+	import type { Comentario } from '#lib/catalogo/tipos.ts';
+	import { Button } from '#lib/components/ui/button/index.ts';
+	import { Textarea } from '#lib/components/ui/textarea/index.ts';
+	import * as Avatar from '#lib/components/ui/avatar/index.ts';
 	import { toast } from 'svelte-sonner';
 	import { Lightbulb, MessageCircle, Send, Trash2 } from '@lucide/svelte';
 

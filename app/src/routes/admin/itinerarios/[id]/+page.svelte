@@ -1,17 +1,17 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import { invalidateAll } from '$app/navigation';
+	import { refreshAll } from '$app/navigation';
 	import { toast } from 'svelte-sonner';
-	import { Button } from '$lib/components/ui/button';
-	import { Input } from '$lib/components/ui/input';
-	import { Textarea } from '$lib/components/ui/textarea';
-	import { Badge } from '$lib/components/ui/badge';
-	import SelectorMultiple from '$lib/components/SelectorMultiple.svelte';
-	import SelectorRecursos from '$lib/components/admin/SelectorRecursos.svelte';
-	import IconoFormato from '$lib/components/IconoFormato.svelte';
-	import { crearOcupado, lanzarAccion } from '$lib/acciones.svelte';
-	import { normalizarConsulta } from '$lib/catalogo/filtros';
-	import { limpiarNombre } from '$lib/catalogo/tipos';
+	import { Button } from '#lib/components/ui/button/index.ts';
+	import { Input } from '#lib/components/ui/input/index.ts';
+	import { Textarea } from '#lib/components/ui/textarea/index.ts';
+	import { Badge } from '#lib/components/ui/badge/index.ts';
+	import SelectorMultiple from '#lib/components/SelectorMultiple.svelte';
+	import SelectorRecursos from '#lib/components/admin/SelectorRecursos.svelte';
+	import IconoFormato from '#lib/components/IconoFormato.svelte';
+	import { crearOcupado, lanzarAccion } from '#lib/acciones.svelte.ts';
+	import { normalizarConsulta } from '#lib/catalogo/filtros.ts';
+	import { limpiarNombre } from '#lib/catalogo/tipos.ts';
 	import { flip } from 'svelte/animate';
 	import { fade, slide } from 'svelte/transition';
 	import {
@@ -57,7 +57,7 @@
 	let edades = $state<string[]>([]);
 	let imagen = $state('');
 	let publicado = $state(false);
-	// se reinicia al cambiar de itinerario, no en cada `invalidateAll`
+	// se reinicia al cambiar de itinerario, no en cada `refreshAll`
 	let idCargado = $state('');
 	$effect(() => {
 		if (idCargado === it.id) return;
@@ -74,7 +74,7 @@
 		return ocupado.enhance(async ({ result }: any) => {
 			if (result.type === 'success') {
 				toast.success('Guardado');
-				await invalidateAll();
+				await refreshAll();
 			} else {
 				toast.error('No se pudo guardar', { description: result.data?.error });
 			}
@@ -110,7 +110,7 @@
 				return;
 			}
 			busqueda = '';
-			await invalidateAll();
+			await refreshAll();
 		}, `anadir-${recursoId}`);
 	}
 
@@ -124,7 +124,7 @@
 				toast.error('No se pudo quitar', { description: error });
 				return;
 			}
-			await invalidateAll();
+			await refreshAll();
 			toast.success(`«${comoSeLlama}» fuera del itinerario`, {
 				description: 'El recurso sigue en el banco, solo sale de aquí.'
 			});
@@ -154,7 +154,7 @@
 				toast.error('No se pudieron añadir', { description: error });
 				return;
 			}
-			await invalidateAll();
+			await refreshAll();
 			destacar(ids);
 			toast.success(`${ids.length} ${ids.length === 1 ? 'recurso añadido' : 'recursos añadidos'}`);
 		}, 'anadir-varios');
@@ -186,7 +186,7 @@
 				toast.error('No se pudo reordenar', { description: error });
 				return;
 			}
-			await invalidateAll();
+			await refreshAll();
 		}, `mover-${bloque.id}`);
 	}
 
@@ -212,7 +212,7 @@
 				toast.error('No se pudo reordenar los tramos', { description: error });
 				return;
 			}
-			await invalidateAll();
+			await refreshAll();
 		}, 'ordenar-bloques');
 	}
 
@@ -238,7 +238,7 @@
 				toast.error('No se pudo completar', { description: error });
 				return;
 			}
-			await invalidateAll();
+			await refreshAll();
 			if (exito) toast.success(exito);
 		}, accion + JSON.stringify(campos));
 	}
@@ -394,7 +394,7 @@
 						method="POST"
 						action="?/bloque"
 						use:enhance={() => async ({ result }: any) => {
-							if (result.type === 'success') await invalidateAll();
+							if (result.type === 'success') await refreshAll();
 						}}
 						class="flex flex-wrap items-center gap-2 border-b border-border pb-3"
 					>

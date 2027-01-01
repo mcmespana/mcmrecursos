@@ -1,14 +1,14 @@
 <script lang="ts">
-	import { invalidateAll } from '$app/navigation';
-	import { Button } from '$lib/components/ui/button';
-	import { Badge } from '$lib/components/ui/badge';
+	import { refreshAll } from '$app/navigation';
+	import { Button } from '#lib/components/ui/button/index.ts';
+	import { Badge } from '#lib/components/ui/badge/index.ts';
 	import { toast } from 'svelte-sonner';
 	import { Globe, HardDrive, ListChecks, Lock, Trash2 } from '@lucide/svelte';
-	import { browser } from '$app/environment';
+	import { browser } from '$app/env';
 	import { SvelteSet } from 'svelte/reactivity';
-	import { socialLocal } from '$lib/social/local.svelte';
-	import { crearOcupado } from '$lib/acciones.svelte';
-	import { accionRetardada, avisoDeshacible } from '$lib/deshacer';
+	import { socialLocal } from '#lib/social/local.svelte.ts';
+	import { crearOcupado } from '#lib/acciones.svelte.ts';
+	import { accionRetardada, avisoDeshacible } from '#lib/deshacer.ts';
 
 	let { data } = $props();
 
@@ -40,7 +40,7 @@
 			} else {
 				toast.success('Lista privada de nuevo');
 			}
-			await invalidateAll();
+			await refreshAll();
 		});
 	}
 
@@ -69,7 +69,7 @@
 			},
 			ondeshacer: () => borradas.delete(lista.id),
 			onhecho: async () => {
-				await invalidateAll();
+				await refreshAll();
 				borradas.delete(lista.id);
 			}
 		});

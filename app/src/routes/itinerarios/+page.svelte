@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { Badge } from '$lib/components/ui/badge';
-	import { resumirEdades, vocabularioEdades } from '$lib/catalogo/tipos';
+	import { Badge } from '#lib/components/ui/badge/index.ts';
+	import { resumirEdades, vocabularioEdades } from '#lib/catalogo/tipos.ts';
 	import { ArrowRight, ListOrdered, Route } from '@lucide/svelte';
 
 	let { data } = $props();

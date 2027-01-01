@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { buzon, type Prioridad, type TipoAviso } from '$lib/avisos/estado.svelte';
+	import { buzon, type Prioridad, type TipoAviso } from '#lib/avisos/estado.svelte.ts';
 	import { toast } from 'svelte-sonner';
 	import { Calendar, Flag, MessageSquare, Plus, SendHorizonal, SquareCheckBig, User, X } from '@lucide/svelte';
 	import type { SupabaseClient } from '@supabase/supabase-js';

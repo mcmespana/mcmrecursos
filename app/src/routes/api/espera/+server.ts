@@ -1,6 +1,5 @@
-import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { emailBienvenidaEspera } from '$lib/server/email';
+import { emailBienvenidaEspera } from '#lib/server/email.ts';
 
 /**
  * Alta en la lista de espera (SPEC-017 §1).
@@ -19,11 +18,11 @@ export const POST: RequestHandler = async ({ request, locals: { supabase }, url 
 	try {
 		cuerpo = await request.json();
 	} catch {
-		return json({ mensaje: 'Petición mal formada' }, { status: 400 });
+		return Response.json({ mensaje: 'Petición mal formada' }, { status: 400 });
 	}
 
 	const email = typeof cuerpo.email === 'string' ? cuerpo.email.trim() : '';
-	if (!email) return json({ mensaje: 'Hace falta un correo' }, { status: 400 });
+	if (!email) return Response.json({ mensaje: 'Hace falta un correo' }, { status: 400 });
 
 	const ayudas = Array.isArray(cuerpo.ayudas)
 		? cuerpo.ayudas.filter((a): a is string => typeof a === 'string').slice(0, 8)
@@ -42,7 +41,7 @@ export const POST: RequestHandler = async ({ request, locals: { supabase }, url 
 	if (error) {
 		// Los mensajes de `raise exception` de la función están escritos para leerse tal cual
 		// («ese correo no parece válido»), así que se devuelven sin traducir.
-		return json({ mensaje: error.message }, { status: 400 });
+		return Response.json({ mensaje: error.message }, { status: 400 });
 	}
 
 	const resultado = (data ?? {}) as { id?: string; ya_estaba?: boolean; total?: number };
@@ -53,7 +52,7 @@ export const POST: RequestHandler = async ({ request, locals: { supabase }, url 
 		await emailBienvenidaEspera(email, cuerpo.quiereAyudar === true, url.origin);
 	}
 
-	return json({
+	return Response.json({
 		ok: true,
 		yaEstaba: !!resultado.ya_estaba,
 		total: resultado.total ?? 0

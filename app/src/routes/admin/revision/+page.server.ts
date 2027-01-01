@@ -1,10 +1,10 @@
 import { fail } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
-import { emailEnvioDevuelto, emailEnvioPublicado } from '$lib/server/email';
-import { clasificarRecurso } from '$lib/server/ia';
-import { extraerTextoDrive } from '$lib/server/drive';
-import { camposDelFormulario, guardarRelacionados } from '$lib/server/recursos';
-import { exigirRol } from '$lib/server/permisos';
+import { emailEnvioDevuelto, emailEnvioPublicado } from '#lib/server/email.ts';
+import { clasificarRecurso } from '#lib/server/ia.ts';
+import { extraerTextoDrive } from '#lib/server/drive.ts';
+import { camposDelFormulario, guardarRelacionados } from '#lib/server/recursos.ts';
+import { exigirRol } from '#lib/server/permisos.ts';
 
 /** Estados desde los que un envío todavía se puede resolver. */
 const ABIERTOS = ['enviado', 'en_revision', 'revisar_ia'];

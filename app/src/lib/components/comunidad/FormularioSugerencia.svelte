@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { Button } from '$lib/components/ui/button';
-	import { Input } from '$lib/components/ui/input';
-	import { Textarea } from '$lib/components/ui/textarea';
-	import { socialLocal } from '$lib/social/local.svelte';
+	import { Button } from '#lib/components/ui/button/index.ts';
+	import { Input } from '#lib/components/ui/input/index.ts';
+	import { Textarea } from '#lib/components/ui/textarea/index.ts';
+	import { socialLocal } from '#lib/social/local.svelte.ts';
 	import { page } from '$app/state';
 	import { fly, fade } from 'svelte/transition';
 	import { cubicOut } from 'svelte/easing';

@@ -1,17 +1,17 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
-	import { invalidateAll } from '$app/navigation';
+	import { refreshAll } from '$app/navigation';
 	import { SvelteSet } from 'svelte/reactivity';
-	import { lanzarAccion } from '$lib/acciones.svelte';
-	import { accionRetardada } from '$lib/deshacer';
-	import { Button } from '$lib/components/ui/button';
-	import { Textarea } from '$lib/components/ui/textarea';
-	import * as Dialog from '$lib/components/ui/dialog';
-	import * as Avatar from '$lib/components/ui/avatar';
-	import RecursoFormulario from '$lib/components/admin/RecursoFormulario.svelte';
-	import IconoFormato from '$lib/components/IconoFormato.svelte';
-	import VistaPrevia from '$lib/components/VistaPrevia.svelte';
-	import { formatoEfectivo, urlVistaPrevia } from '$lib/catalogo/formatos';
+	import { lanzarAccion } from '#lib/acciones.svelte.ts';
+	import { accionRetardada } from '#lib/deshacer.ts';
+	import { Button } from '#lib/components/ui/button/index.ts';
+	import { Textarea } from '#lib/components/ui/textarea/index.ts';
+	import * as Dialog from '#lib/components/ui/dialog/index.ts';
+	import * as Avatar from '#lib/components/ui/avatar/index.ts';
+	import RecursoFormulario from '#lib/components/admin/RecursoFormulario.svelte';
+	import IconoFormato from '#lib/components/IconoFormato.svelte';
+	import VistaPrevia from '#lib/components/VistaPrevia.svelte';
+	import { formatoEfectivo, urlVistaPrevia } from '#lib/catalogo/formatos.ts';
 	import { toast } from 'svelte-sonner';
 	import { Bot, ExternalLink, Inbox, Sparkles, Trash2, UserRound, Undo2 } from '@lucide/svelte';
 
@@ -38,7 +38,7 @@
 			ejecutar: () => lanzarAccion('?/descartar', { envio_id: envio.id }),
 			ondeshacer: () => descartados.delete(envio.id),
 			onhecho: async () => {
-				await invalidateAll();
+				await refreshAll();
 				descartados.delete(envio.id);
 			}
 		});
@@ -108,7 +108,7 @@
 
 	async function alPublicar(result: any) {
 		revisando = null;
-		await invalidateAll();
+		await refreshAll();
 		toast.success(`Publicado como ${result.data?.recurso_id}`);
 	}
 
@@ -122,7 +122,7 @@
 				devolviendoAhora = false;
 				if (result.type === 'success') {
 					devolviendo = null;
-					await invalidateAll();
+					await refreshAll();
 					toast.success('Devuelto al remitente');
 				} else {
 					toast.error('No se pudo completar', {

@@ -1,7 +1,7 @@
 import { createServerClient } from '@supabase/ssr';
-import { type Handle, redirect } from '@sveltejs/kit';
-import { sequence } from '@sveltejs/kit/hooks';
-import { PUBLIC_SUPABASE_URL, PUBLIC_SUPABASE_ANON_KEY } from '$env/static/public';
+import { redirect } from '@sveltejs/kit';
+import { sequence, type Handle } from '@sveltejs/kit/hooks';
+import { PUBLIC_SUPABASE_URL, PUBLIC_SUPABASE_ANON_KEY } from '$app/env/public';
 
 const supabase: Handle = async ({ event, resolve }) => {
 	event.locals.supabase = createServerClient<any, 'recursos'>(PUBLIC_SUPABASE_URL, PUBLIC_SUPABASE_ANON_KEY, {

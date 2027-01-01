@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { limpiarNombre, miniatura } from '$lib/catalogo/tipos';
-	import { Badge } from '$lib/components/ui/badge';
-	import { Button } from '$lib/components/ui/button';
+	import { limpiarNombre, miniatura } from '#lib/catalogo/tipos.ts';
+	import { Badge } from '#lib/components/ui/badge/index.ts';
+	import { Button } from '#lib/components/ui/button/index.ts';
 	import { toast } from 'svelte-sonner';
 	import { ArrowLeft, Globe, Share2 } from '@lucide/svelte';
 

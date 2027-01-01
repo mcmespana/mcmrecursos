@@ -1,9 +1,9 @@
 <script lang="ts">
-	import * as Dialog from '$lib/components/ui/dialog';
-	import { Button } from '$lib/components/ui/button';
-	import { Input } from '$lib/components/ui/input';
-	import { comunidad } from '$lib/comunidad/estado.svelte';
-	import { socialLocal } from '$lib/social/local.svelte';
+	import * as Dialog from '#lib/components/ui/dialog/index.ts';
+	import { Button } from '#lib/components/ui/button/index.ts';
+	import { Input } from '#lib/components/ui/input/index.ts';
+	import { comunidad } from '#lib/comunidad/estado.svelte.ts';
+	import { socialLocal } from '#lib/social/local.svelte.ts';
 	import { fly, fade } from 'svelte/transition';
 	import { cubicOut } from 'svelte/easing';
 	import { ArrowRight, BellRing, Check, HandHeart, Lightbulb, Send, Sparkles } from '@lucide/svelte';

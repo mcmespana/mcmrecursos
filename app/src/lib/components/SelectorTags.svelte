@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { normalizarTags, partirTags, plano, slugTag } from '$lib/catalogo/tags';
+	import { normalizarTags, partirTags, plano, slugTag } from '#lib/catalogo/tags.ts';
 	import { Check, Plus, Tags, X } from '@lucide/svelte';
 
 	let {
