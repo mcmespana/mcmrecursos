@@ -1,11 +1,12 @@
 import { fail, redirect } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
+import { rutaInterna } from '$lib/server/rutas';
 
 // Login de administración con email + contraseña (Supabase), alternativa a Google OAuth.
 // Sin credenciales en el código: el usuario se crea en Supabase (ver docs/05-configuracion-servicios.md §4).
 
 export const load: PageServerLoad = async ({ locals: { session }, url }) => {
-	if (session) redirect(303, url.searchParams.get('next') || '/admin');
+	if (session) redirect(303, rutaInterna(url.searchParams.get('next'), '/admin'));
 	return {};
 };
 
@@ -21,7 +22,6 @@ export const actions: Actions = {
 		const { error } = await supabase.auth.signInWithPassword({ email, password });
 		if (error) return fail(401, { error: 'Email o contraseña incorrectos', email });
 
-		const next = url.searchParams.get('next') || '/admin';
-		redirect(303, next.startsWith('/') ? next : '/admin');
+		redirect(303, rutaInterna(url.searchParams.get('next'), '/admin'));
 	}
 };
